@@ -50,72 +50,161 @@ st.markdown(
     """
     <style>
     :root {
-        --accent: #FF5A1F;
-        --bg-deep: #0D0F12;
+        --accent: #2DD4BF;
+        --accent-2: #7C3AED;
+        --accent-3: #F472B6;
+        --bg-deep: #060810;
+
     }
     .stApp { background-color: var(--bg-deep); }
+    
+        /* Animated aurora blobs drifting behind the content */
+    .bg-blobs {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .bg-blobs .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.4;
+    }
+    .bg-blobs .blob1 {
+        width: 440px; height: 440px;
+        background: radial-gradient(circle at 30% 30%, var(--accent), transparent 70%);
+        top: -120px; left: -120px;
+        animation: floatA 20s ease-in-out infinite;
+    }
+    .bg-blobs .blob2 {
+        width: 400px; height: 400px;
+        background: radial-gradient(circle at 70% 70%, var(--accent-2), transparent 70%);
+        bottom: -140px; right: -100px;
+        animation: floatB 24s ease-in-out infinite;
+    }
+    .bg-blobs .blob3 {
+        width: 320px; height: 320px;
+        background: radial-gradient(circle, var(--accent-3), transparent 70%);
+        top: 38%; left: 58%;
+        animation: floatC 28s ease-in-out infinite;
+    }
+    @keyframes floatA {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(70px, 50px) scale(1.12); }
+    }
+    @keyframes floatB {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-60px, -40px) scale(1.08); }
+    }
+    @keyframes floatC {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-50px, 60px) scale(1.15); }
+    }
+ 
+    /* Keep real content above the blobs */
+    section.main > div.block-container {
+        position: relative;
+        z-index: 1;
+    }
 
-    section[data-testid="stSidebar"] {
-        background-color: #15181C;
-        border-right: 1px solid #262B31;
+        section[data-testid="stSidebar"] {
+        background-color: rgba(19, 24, 38, 0.85);
+        backdrop-filter: blur(14px);
+        border-right: 1px solid rgba(255,255,255,0.06);
+        z-index: 2;
     }
     section[data-testid="stSidebar"] .stButton button {
         width: 100%;
         text-align: left;
-        border-radius: 8px;
+        border-radius: 999px;
         border: 1px solid transparent;
-        background: transparent;
-        color: #C8CCD1;
+        background: rgba(255,255,255,0.04);
+        color: #C7CDDA;
         font-size: 13px;
-        padding: 8px 10px;
+        padding: 9px 16px;
+        transition: all 0.15s ease;
     }
     section[data-testid="stSidebar"] .stButton button:hover {
-        background: #1B1F24;
-        border-color: #262B31;
+        background: rgba(45, 212, 191, 0.12);
+        border-color: rgba(45, 212, 191, 0.4);
         color: #fff;
+        transform: translateX(2px);
     }
-
+ 
+    /* Bubbly chat messages */
     div[data-testid="stChatMessage"] {
-        background: transparent;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 22px;
+        padding: 14px 18px;
+        margin-bottom: 4px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.25);
     }
-
+ 
+    /* Bubbly chat input */
+    div[data-testid="stChatInput"] {
+        border-radius: 999px !important;
+    }
+    div[data-testid="stChatInput"] textarea {
+        border-radius: 999px !important;
+    }
+ 
     .new-chat-btn button {
-        background: var(--accent) !important;
-        color: #12100D !important;
-        font-weight: 600 !important;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+        color: #06110F !important;
+        font-weight: 700 !important;
         border: none !important;
-        border-radius: 9px !important;
+        border-radius: 999px !important;
+        box-shadow: 0 4px 18px rgba(45, 212, 191, 0.35);
     }
     .new-chat-btn button:hover {
-        filter: brightness(1.08);
-        color: #12100D !important;
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+        color: #06110F !important;
     }
-
+ 
+    .stSelectbox > div > div {
+        border-radius: 16px !important;
+    }
+ 
     .speed-caption {
         font-family: 'JetBrains Mono', monospace;
         font-size: 11.5px;
-        color: #4ADE80;
-        opacity: 0.85;
+        color: var(--accent);
+        opacity: 0.9;
     }
-
+ 
     .app-header {
         font-family: 'JetBrains Mono', monospace;
         font-size: 13px;
         letter-spacing: 0.04em;
-        color: #FF5A1F;
+        background: linear-gradient(90deg, var(--accent), var(--accent-3));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
         font-weight: 700;
         padding-bottom: 2px;
     }
     .app-subheader {
         font-size: 11px;
-        color: #565C63;
+        color: #5B6478;
         letter-spacing: 0.03em;
         text-transform: uppercase;
     }
     </style>
+ 
+    <div class="bg-blobs">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
     """,
     unsafe_allow_html=True,
 )
+ 
 
 # --------------------------------------------------------------------------
 # Session state — the in-memory store
@@ -183,7 +272,7 @@ with st.sidebar:
             "Model", AVAILABLE_MODELS,
             index=AVAILABLE_MODELS.index(st.session_state.model),
         )
-        st.caption("API is installed")        
+        st.caption("choose desired model")        
 
     st.write("")
     st.caption(f"{len(st.session_state.chats)} chat(s) this session")
